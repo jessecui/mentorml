@@ -9,11 +9,13 @@
     <script>
       // Apply the theme before first paint so there's no light flash in dark
       // mode: the saved choice from the header toggle, else the system setting.
-      // Keep the key in sync with src/lib/theme.ts.
+      // The choice is read from the cookie shared across jessecui.com first, then
+      // from this app's own storage. Keep in sync with src/lib/theme.ts.
       (function () {
         var saved = null;
         try {
-          saved = localStorage.getItem("mentorml:theme");
+          var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
+          saved = m ? m[1] : localStorage.getItem("mentorml:theme");
         } catch (e) {}
         var dark =
           saved === "dark" ||
