@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Moon, Plus, Sun } from "lucide-react";
+import { Info, Moon, Plus, Sun } from "lucide-react";
 import { useStreamChat } from "../hooks/useStreamChat";
 import { useTheme } from "../lib/theme";
 import { useVisibleHeight } from "../lib/viewport";
@@ -29,7 +29,7 @@ export function Chat({ onUnauthorized }: ChatProps) {
   return (
     <div className="h-app flex flex-col bg-background">
       {/* Header */}
-      <header className="flex shrink-0 items-center gap-3 border-b border-border bg-surface px-4 py-2.5">
+      <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4 sm:px-6">
         {/* The logo and name go back to the home screen, the same as "New chat" */}
         <button
           type="button"
@@ -37,16 +37,16 @@ export function Chat({ onUnauthorized }: ChatProps) {
             if (!isStreaming) clearMessages();
           }}
           title="Back to the start"
-          className="flex min-w-0 cursor-pointer items-center gap-3 rounded-md text-left hover:opacity-80"
+          className="flex shrink-0 cursor-pointer items-center gap-3 rounded-md text-left hover:opacity-80"
         >
-          <LogoMark className="h-8 w-8" />
-          <div className="min-w-0">
-            <h1 className="text-sm font-semibold leading-tight">MentorML</h1>
-            <p className="truncate text-xs text-muted-foreground">
-              Machine learning, explained with diagrams
-            </p>
-          </div>
+          <LogoMark className="h-7 w-7" />
+          <h1 className="text-base font-semibold">MentorML</h1>
         </button>
+        {/* The tagline sits beside the name and is hidden on narrow screens, as in the other two apps */}
+        <span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
+        <p className="hidden truncate text-sm text-muted-foreground sm:block">
+          Understand machine learning with diagrams
+        </p>
         <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
@@ -58,6 +58,16 @@ export function Chat({ onUnauthorized }: ChatProps) {
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">New chat</span>
           </button>
+          <a
+            href="https://jessecui.com/#mentorml"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="About this project"
+            title="About this project"
+            className={headerButton}
+          >
+            <Info className="h-4 w-4" aria-hidden="true" />
+          </a>
           <button
             type="button"
             onClick={toggleTheme}
